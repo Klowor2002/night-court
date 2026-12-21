@@ -221,7 +221,7 @@ function summaryOfRun(output) {
   };
 }
 
-function makeTools({ config, log, branchSeen, runsDir }) {
+function makeTools({ config, log, branchSeen, runsDir, runId }) {
   const state = { findings: [] };
   const collectEvidenceTool = tool({
     name: "collect_evidence",
@@ -231,6 +231,9 @@ function makeTools({ config, log, branchSeen, runsDir }) {
     execute: async () => {
       const findings = await collectEvidence(config, log);
       state.findings = findings;
+      try {
+        writeFileSync(path.join(runsDir, `${runId}.findings.json`), JSON.stringify(findings));
+      } catch { /* findings persistence is best effort */ }
       return { findings };
     }
   });
@@ -250,6 +253,12 @@ function makeTools({ config, log, branchSeen, runsDir }) {
     execute: async (args = {}) => {
       let { caseId, instruction } = args ?? {};
       if (typeof caseId !== "string" || caseId.trim() === "") {
+        if (state.findings.length === 0) {
+          // Resumed after a crash: scout did not re-run, reload its evidence.
+          try {
+            state.findings = JSON.parse(readFileSync(path.join(runsDir, `${runId}.findings.json`), "utf8"));
+          } catch { /* no saved evidence; fall through to no-op */ }
+        }
         const top = rankFindings(state.findings).find((f) => f.safeToFix === true);
         if (!top) {
           return { status: "no-op", reason: "no convicted safe case to fix", alreadyExists: false };
@@ -461,14 +470,14 @@ function buildCrewWorkflow({ modelId }) {
   return { workflow: workflow.workflow, agents: [prosecutor, judge], prosecutor, judge };
 }
 
-export async function runCycle({ config, runId, log, checkpointFile, resume = false }) {
+async function executeCycle({ config, runId, log, checkpointFile, resume = false }) {
   const runsDir = path.dirname(checkpointFile);
   mkdirSync(runsDir, { recursive: true });
   const branchSeen = new Set();
   const model = buildModel(config);
   const providers = new ProviderRegistry();
   providers.register(model);
-  const tools = makeTools({ config, log, branchSeen, runsDir });
+  const tools = makeTools({ config, log, branchSeen, runsDir, runId });
   const toolRegistry = new ToolRegistry({ validateInput: true });
   toolRegistry.register(tools.collectEvidenceTool);
   toolRegistry.register(tools.applyFixTool);
@@ -557,6 +566,29 @@ export async function runCycle({ config, runId, log, checkpointFile, resume = fa
     cases,
     fix,
     verification: verifier ?? { tests: { status: "not-run" }, gate: "not-run" },
-    verdicts
+    verdicts,
+    agentStepFailed: steps.some((step) => step.kind === "agent" && step.status === "failed")
   };
+}
+
+/**
+ * One cycle, resilient to a dead model provider: if a live agent step fails
+ * (rate limit, provider down), rerun the cycle offline with deterministic
+ * ranking and say so in the log. Evidence and fix idempotency make the rerun
+ * safe: an existing fix branch is never re-fixed.
+ */
+export async function runCycle(options) {
+  const result = await executeCycle(options);
+  if (!result.agentStepFailed || options.config.offline || options.resume) {
+    return result;
+  }
+  options.log("model-fallback-offline", {
+    runId: options.runId,
+    reason: "live agent step failed; rerunning cycle with deterministic offline ranking"
+  });
+  const offlineResult = await executeCycle({
+    ...options,
+    config: { ...options.config, offline: true }
+  });
+  return { ...offlineResult, modelFallback: true };
 }

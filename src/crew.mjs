@@ -208,6 +208,7 @@ function summaryOfRun(output) {
     branch: typeof record.branch === "string" ? record.branch : null,
     status: typeof record.status === "string" ? record.status : "unknown",
     alreadyExists: record.alreadyExists === true,
+    reason: typeof record.reason === "string" ? record.reason : null,
     target: typeof record.target === "string" ? record.target : null,
     lastLines: Array.isArray(record.lastLines) ? record.lastLines.map((line) => String(line)) : []
   };
@@ -590,5 +591,10 @@ export async function runCycle(options) {
     ...options,
     config: { ...options.config, offline: true }
   });
-  return { ...offlineResult, modelFallback: true };
+  // Keep the first run's fix outcome if the rerun had nothing left to fix
+  // (branches from the first attempt already exist).
+  const fix = offlineResult.fix?.status === "no-op" && result.fix?.status !== "no-op"
+    ? result.fix
+    : offlineResult.fix;
+  return { ...offlineResult, fix, modelFallback: true };
 }

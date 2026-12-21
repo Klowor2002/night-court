@@ -11,8 +11,8 @@
  * `config` are never logged field by field.
  */
 
-import { execFile } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
+import { execFile, execFileSync } from "node:child_process";
+import { mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { promisify } from "node:util";
 import {
@@ -174,14 +174,6 @@ function normalizeVerdicts(parsed, fix, verification, log, fallbackReason) {
   return [];
 }
 
-function toolOutput(stepResult, fallback, log, agentName, reason) {
-  if (stepResult === null) {
-    return fallback;
-  }
-  const output = asJsonObject(stepResult.output);
-  return output ?? fallback;
-}
-
 function stepOutput(steps, nodeId) {
   const record = steps.find((step) => step.nodeId === nodeId && step.status === "succeeded");
   if (record === undefined) {
@@ -259,7 +251,15 @@ function makeTools({ config, log, branchSeen, runsDir, runId }) {
             state.findings = JSON.parse(readFileSync(path.join(runsDir, `${runId}.findings.json`), "utf8"));
           } catch { /* no saved evidence; fall through to no-op */ }
         }
-        const top = rankFindings(state.findings).find((f) => f.safeToFix === true);
+        const top = rankFindings(state.findings).find((f) => {
+          if (f.safeToFix !== true) return false;
+          try {
+            const existing = execFileSync("git", ["branch", "--list", `night-court/${f.id}`], {
+              cwd: path.resolve(config.targetDir), encoding: "utf8", timeout: 30_000
+            });
+            return existing.trim() === "";
+          } catch { return true; }
+        });
         if (!top) {
           return { status: "no-op", reason: "no convicted safe case to fix", alreadyExists: false };
         }

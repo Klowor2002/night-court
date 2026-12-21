@@ -3,14 +3,14 @@
   "version": "0.1.0",
   "description": "An Omega agent crew that puts a repository on trial overnight: Scout collects evidence, Prosecutor files cases, Fixer applies convicted safe fixes, Judge writes the morning verdict.",
   "type": "module",
-  "private": true,
   "engines": {
     "node": ">=22.18"
   },
   "scripts": {
     "start": "node src/shift.mjs overnight",
-    "test": "node --test",
-    "demo": "node src/shift.mjs start demo-run"
+    "test": "node --test \"test/*.test.mjs\"",
+    "demo": "node src/shift.mjs start demo-run",
+    "dashboard": "node src/dashboard.mjs"
   },
   "dependencies": {
     "@future-agi/omega-core": "^1.0.0",

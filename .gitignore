@@ -1,0 +1,16 @@
+# Dependencies
+node_modules/
+
+# Environment variables
+.env
+
+# Temporary run files
+runs/*.tmp
+
+# Checkpoint files
+*.checkpoint
+.checkpoint*
+.checkpoints/
+
+# Test coverage
+coverage/

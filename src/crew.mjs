@@ -283,6 +283,20 @@ function makeTools({ config, log, branchSeen, runsDir }) {
         };
       }
       const branch = `night-court/${caseId}`;
+      let originalBranch = "main";
+      try {
+        const current = await execFileAsync("git", ["branch", "--show-current"], {
+          cwd: repoRoot, timeout: 30_000, maxBuffer: 1024 * 1024
+        });
+        originalBranch = current.stdout.trim() || "main";
+      } catch { /* keep main */ }
+      const backToOriginal = async () => {
+        try {
+          await execFileAsync("git", ["checkout", originalBranch], {
+            cwd: repoRoot, timeout: 30_000, maxBuffer: 1024 * 1024
+          });
+        } catch { /* branch restore is best effort; fix branch still exists */ }
+      };
       try {
         const before = await execFileAsync("git", ["branch", "--list", branch], {
           cwd: repoRoot,
@@ -326,6 +340,7 @@ function makeTools({ config, log, branchSeen, runsDir }) {
         });
         const summary = String(stdout ?? "").trim();
         const details = String(stderr ?? "").trim();
+        await backToOriginal();
         return {
           status: "fix-applied",
           caseId,
@@ -337,6 +352,7 @@ function makeTools({ config, log, branchSeen, runsDir }) {
         };
       } catch (error) {
         const record = asJsonObject(error) ?? {};
+        await backToOriginal();
         return {
           status: "fix-failed",
           reason: `tirion hand-off failed: ${errorMessage(error)}`,

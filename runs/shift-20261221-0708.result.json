@@ -1,0 +1,97 @@
+{
+  "runId": "shift-20261221-0708",
+  "startedAt": "2026-12-21T07:08:45.748Z",
+  "endedAt": "2026-12-21T07:14:54.528Z",
+  "targetDir": "sample-service",
+  "offline": false,
+  "findings": [
+    {
+      "id": "docs-drift-readme-npm-run-start",
+      "kind": "docs-drift",
+      "severity": "low",
+      "title": "README references missing script \"start\"",
+      "detail": "README.md line 7 says `npm run start`, but package.json has no \"start\" script. Known scripts: start:local, test.",
+      "evidence": "npm run start",
+      "safeToFix": true,
+      "fixHint": "Update README.md to the real script name: `npm run start:local`."
+    },
+    {
+      "id": "flaky-test-npm-test",
+      "kind": "flaky-test",
+      "severity": "high",
+      "title": "Target test suite is flaky",
+      "detail": "The target test script passed 2 of 5 identical reruns; different verdicts for unchanged code point at timing-sensitive tests.",
+      "evidence": "run 1:fail run 2:pass run 3:fail run 4:fail run 5:pass",
+      "safeToFix": true,
+      "fixHint": "Make the timing-sensitive test deterministic (inject a clock or relax the threshold), then rerun the suite flakyReruns times to confirm it is stable."
+    }
+  ],
+  "cases": [
+    {
+      "id": "flaky-test-npm-test",
+      "verdict": "convicted",
+      "safeToFix": true,
+      "finding": {
+        "id": "flaky-test-npm-test",
+        "kind": "flaky-test",
+        "severity": "high",
+        "title": "Target test suite is flaky",
+        "detail": "The target test script passed 2 of 5 identical reruns; different verdicts for unchanged code point at timing-sensitive tests.",
+        "evidence": "run 1:fail run 2:pass run 3:fail run 4:fail run 5:pass",
+        "safeToFix": true,
+        "fixHint": "Make the timing-sensitive test deterministic (inject a clock or relax the threshold), then rerun the suite flakyReruns times to confirm it is stable."
+      }
+    },
+    {
+      "id": "docs-drift-readme-npm-run-start",
+      "verdict": "convicted",
+      "safeToFix": true,
+      "finding": {
+        "id": "docs-drift-readme-npm-run-start",
+        "kind": "docs-drift",
+        "severity": "low",
+        "title": "README references missing script \"start\"",
+        "detail": "README.md line 7 says `npm run start`, but package.json has no \"start\" script. Known scripts: start:local, test.",
+        "evidence": "npm run start",
+        "safeToFix": true,
+        "fixHint": "Update README.md to the real script name: `npm run start:local`."
+      }
+    }
+  ],
+  "fix": {
+    "exitCode": 1,
+    "branch": "night-court/flaky-test-npm-test",
+    "status": "fix-failed",
+    "alreadyExists": false,
+    "target": "sample-service",
+    "lastLines": [
+      "tirion: session sess_317e2e58feaaa4b4",
+      "tirion: provider retry 1, rate limited, retrying in 5s, Provider returned error",
+      "tirion: failed after 5m 02s, no tool calls, z-ai/glm-5.3:free, $0.00, session sess_317e2e58feaaa4b4",
+      "error: provider request failed: OpenRouter 429 Too Many Requests: Provider returned error (code=429): z-ai/glm-5.3:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok; retry after 5000ms; gave up after 8 reconnect attempts over 270s; try again",
+      "  next: wait 5s, then retry it in the session with `tirion --resume sess_317e2e58feaaa4b4`"
+    ]
+  },
+  "verification": {
+    "tests": {
+      "status": "passed",
+      "lastLines": [
+        "✔ greeting greets the caller by name (1.128592ms)",
+        "✔ add sums two numbers (0.20676ms)",
+        "✔ responds within 30ms (timing) (12.906081ms)",
+        "ℹ tests 3",
+        "ℹ suites 0",
+        "ℹ pass 3",
+        "ℹ fail 0",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ todo 0",
+        "ℹ duration_ms 192.561029"
+      ]
+    },
+    "gate": "not-configured"
+  },
+  "verdicts": [],
+  "agentStepFailed": false,
+  "modelFallback": true
+}

@@ -1,0 +1,33 @@
+{"ts":"2026-12-22T12:04:26.325Z","event":"cycle-start","runId":"shift-20261222-1204","targetDir":"sample-service","offline":false}
+{"ts":"2026-12-22T12:04:26.339Z","event":"checkpoint saved","runId":"shift-20261222-1204","phase":"after_superstep","superstep":0,"completed":1,"next":"scout"}
+{"ts":"2026-12-22T12:04:26.923Z","event":"flaky-test run","run":1,"passed":true}
+{"ts":"2026-12-22T12:04:27.425Z","event":"flaky-test run","run":2,"passed":false}
+{"ts":"2026-12-22T12:04:27.885Z","event":"flaky-test run","run":3,"passed":false}
+{"ts":"2026-12-22T12:04:28.314Z","event":"flaky-test run","run":4,"passed":true}
+{"ts":"2026-12-22T12:04:28.751Z","event":"flaky-test run","run":5,"passed":true}
+{"ts":"2026-12-22T12:04:28.751Z","event":"sonar skipped","reason":"SONAR_TOKEN and SONAR_PROJECT are not both configured"}
+{"ts":"2026-12-22T12:04:29.222Z","event":"npm audit unavailable","reason":"npm error code ENOLOCK\nnpm error audit This command requires an existing lockfile.\nnpm error audit Try creating one first with: npm i --package-lock-only\nnpm error audit Original error: loadVirtual requires existing shrinkwrap file\nnpm error A complete log of this run can be found in: /home/hatch/.npm/_logs/2026-12-22T12_04_28_868Z-debug-0.log\n"}
+{"ts":"2026-12-22T12:04:29.222Z","event":"evidence collected","count":2}
+{"ts":"2026-12-22T12:04:29.224Z","event":"checkpoint saved","runId":"shift-20261222-1204","phase":"after_superstep","superstep":1,"completed":2,"next":"prosecutor"}
+{"ts":"2026-12-22T12:05:15.244Z","event":"checkpoint saved","runId":"shift-20261222-1204","phase":"failed","superstep":2,"completed":2,"next":""}
+{"ts":"2026-12-22T12:05:15.259Z","event":"agent-json-fallback","agent":"prosecutor","reason":"prosecutor step produced no text output"}
+{"ts":"2026-12-22T12:05:15.259Z","event":"agent-json-fallback","agent":"judge","reason":"judge step produced no text output"}
+{"ts":"2026-12-22T12:05:15.259Z","event":"model-fallback-offline","runId":"shift-20261222-1204","reason":"live agent step failed; rerunning cycle with deterministic offline ranking"}
+{"ts":"2026-12-22T12:05:15.261Z","event":"checkpoint saved","runId":"shift-20261222-1204","phase":"after_superstep","superstep":0,"completed":1,"next":"scout"}
+{"ts":"2026-12-22T12:05:15.848Z","event":"flaky-test run","run":1,"passed":false}
+{"ts":"2026-12-22T12:05:16.322Z","event":"flaky-test run","run":2,"passed":false}
+{"ts":"2026-12-22T12:05:16.801Z","event":"flaky-test run","run":3,"passed":true}
+{"ts":"2026-12-22T12:05:17.273Z","event":"flaky-test run","run":4,"passed":false}
+{"ts":"2026-12-22T12:05:17.789Z","event":"flaky-test run","run":5,"passed":true}
+{"ts":"2026-12-22T12:05:17.789Z","event":"sonar skipped","reason":"SONAR_TOKEN and SONAR_PROJECT are not both configured"}
+{"ts":"2026-12-22T12:05:18.339Z","event":"npm audit unavailable","reason":"npm error code ENOLOCK\nnpm error audit This command requires an existing lockfile.\nnpm error audit Try creating one first with: npm i --package-lock-only\nnpm error audit Original error: loadVirtual requires existing shrinkwrap file\nnpm error A complete log of this run can be found in: /home/hatch/.npm/_logs/2026-12-22T12_05_17_994Z-debug-0.log\n"}
+{"ts":"2026-12-22T12:05:18.339Z","event":"evidence collected","count":2}
+{"ts":"2026-12-22T12:05:18.341Z","event":"checkpoint saved","runId":"shift-20261222-1204","phase":"after_superstep","superstep":1,"completed":2,"next":"prosecutor"}
+{"ts":"2026-12-22T12:05:18.345Z","event":"checkpoint saved","runId":"shift-20261222-1204","phase":"after_superstep","superstep":2,"completed":3,"next":"fixer"}
+{"ts":"2026-12-22T12:05:18.456Z","event":"checkpoint saved","runId":"shift-20261222-1204","phase":"after_superstep","superstep":3,"completed":4,"next":"verifier"}
+{"ts":"2026-12-22T12:05:18.848Z","event":"checkpoint saved","runId":"shift-20261222-1204","phase":"after_superstep","superstep":4,"completed":5,"next":"judge"}
+{"ts":"2026-12-22T12:05:18.853Z","event":"checkpoint saved","runId":"shift-20261222-1204","phase":"after_superstep","superstep":5,"completed":6,"next":"final"}
+{"ts":"2026-12-22T12:05:18.855Z","event":"checkpoint saved","runId":"shift-20261222-1204","phase":"after_superstep","superstep":6,"completed":7,"next":""}
+{"ts":"2026-12-22T12:05:18.855Z","event":"checkpoint saved","runId":"shift-20261222-1204","phase":"finished","superstep":6,"completed":7,"next":""}
+{"ts":"2026-12-22T12:05:18.856Z","event":"agent-json-fallback","agent":"prosecutor","reason":"agent reply parsed but held no usable cases"}
+{"ts":"2026-12-22T12:05:18.856Z","event":"cycle-complete","runId":"shift-20261222-1204","findings":2,"convicted":2,"fixStatus":"no-op","reportFile":"runs/shift-20261222-1204.md"}

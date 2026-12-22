@@ -1,0 +1,112 @@
+{
+  "runId": "shift-20261222-0938",
+  "startedAt": "2026-12-22T09:38:23.713Z",
+  "endedAt": "2026-12-22T09:41:55.247Z",
+  "targetDir": "sample-service",
+  "offline": false,
+  "findings": [
+    {
+      "id": "docs-drift-readme-npm-run-start",
+      "kind": "docs-drift",
+      "severity": "low",
+      "title": "README references missing script \"start\"",
+      "detail": "README.md line 7 says `npm run start`, but package.json has no \"start\" script. Known scripts: start:local, test.",
+      "evidence": "npm run start",
+      "safeToFix": true,
+      "fixHint": "Update README.md to the real script name: `npm run start:local`."
+    },
+    {
+      "id": "flaky-test-npm-test",
+      "kind": "flaky-test",
+      "severity": "high",
+      "title": "Target test suite is flaky",
+      "detail": "The target test script passed 1 of 5 identical reruns; different verdicts for unchanged code point at timing-sensitive tests.",
+      "evidence": "run 1:fail run 2:pass run 3:fail run 4:fail run 5:fail",
+      "safeToFix": true,
+      "fixHint": "Make the timing-sensitive test deterministic (inject a clock or relax the threshold), then rerun the suite flakyReruns times to confirm it is stable."
+    }
+  ],
+  "cases": [
+    {
+      "id": "flaky-test-npm-test",
+      "verdict": "needs-human",
+      "safeToFix": false,
+      "finding": {
+        "id": "flaky-test-npm-test",
+        "kind": "flaky-test",
+        "severity": "high",
+        "title": "Target test suite is flaky",
+        "detail": "The target test script passed 1 of 5 identical reruns; different verdicts for unchanged code point at timing-sensitive tests.",
+        "evidence": "run 1:fail run 2:pass run 3:fail run 4:fail run 5:fail",
+        "safeToFix": true,
+        "fixHint": "Make the timing-sensitive test deterministic (inject a clock or relax the threshold), then rerun the suite flakyReruns times to confirm it is stable."
+      }
+    },
+    {
+      "id": "docs-drift-readme-npm-run-start",
+      "verdict": "convicted",
+      "safeToFix": true,
+      "finding": {
+        "id": "docs-drift-readme-npm-run-start",
+        "kind": "docs-drift",
+        "severity": "low",
+        "title": "README references missing script \"start\"",
+        "detail": "README.md line 7 says `npm run start`, but package.json has no \"start\" script. Known scripts: start:local, test.",
+        "evidence": "npm run start",
+        "safeToFix": true,
+        "fixHint": "Update README.md to the real script name: `npm run start:local`."
+      }
+    }
+  ],
+  "fix": {
+    "exitCode": null,
+    "branch": null,
+    "status": "no-op",
+    "alreadyExists": false,
+    "reason": "no convicted safe case to fix",
+    "target": null,
+    "lastLines": []
+  },
+  "verification": {
+    "tests": {
+      "status": "failed",
+      "exitCode": 1,
+      "lastLines": [
+        "ℹ pass 2",
+        "ℹ fail 1",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ todo 0",
+        "ℹ duration_ms 205.955184",
+        "✖ failing tests:",
+        "test at test/server.test.mjs:19:1",
+        "✖ responds within 30ms (timing) (60.399403ms)",
+        "  AssertionError [ERR_ASSERTION]: response took 59.1ms, expected < 30ms",
+        "      at TestContext.<anonymous> (file:///home/hatch/workspace/earning-hunt/night-shift-wemakedevs/night-court/sample-service/test/server.test.mjs:23:10)",
+        "      at async Test.run (node:internal/test_runner/test:1409:7)",
+        "      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {",
+        "    generatedMessage: false,",
+        "    code: 'ERR_ASSERTION',",
+        "    actual: false,",
+        "    expected: true,",
+        "    operator: '==',",
+        "    diff: 'simple'",
+        "  }"
+      ]
+    },
+    "gate": "not-configured"
+  },
+  "verdicts": [
+    {
+      "caseId": "flaky-test-npm-test",
+      "verdict": "needs-human",
+      "rationale": "No fix was applied to this case (the fix stage was a no-op because this case was not a convicted, safe-to-fix case), and verification failed with exit code 1: the timing-sensitive test 'responds within 30ms (timing)' took 59.1ms against a 30ms threshold at test/server.test.mjs:23. This confirms the flakiness finding is real and unresolved — the suite still fails on unchanged code. A human must make the test deterministic (inject a clock or relax the threshold) and rerun the suite multiple times to confirm stability; the automated pipeline made no progress here."
+    },
+    {
+      "caseId": "docs-drift-readme-npm-run-start",
+      "verdict": "convicted",
+      "rationale": "The finding remains accurate — README.md references `npm run start` while package.json only defines `start:local` and `test` — but the fix was NOT applied. The fix stage reported a no-op with the reason 'no convicted safe case to fix', which contradicts this case's convicted and safe-to-fix status, so the incorrect command is still in the README. The verification run failed, but only due to the unrelated flaky timing test; nothing verifies a docs change, and no success can be claimed. The one-line README correction (`npm run start:local`) still needs to be applied, ideally by retrying the fix or by a human if the fixer keeps skipping it."
+    }
+  ],
+  "agentStepFailed": false
+}

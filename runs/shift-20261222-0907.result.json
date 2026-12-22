@@ -1,0 +1,102 @@
+{
+  "runId": "shift-20261222-0907",
+  "startedAt": "2026-12-22T09:07:10.588Z",
+  "endedAt": "2026-12-22T09:10:38.374Z",
+  "targetDir": "sample-service",
+  "offline": false,
+  "findings": [
+    {
+      "id": "docs-drift-readme-npm-run-start",
+      "kind": "docs-drift",
+      "severity": "low",
+      "title": "README references missing script \"start\"",
+      "detail": "README.md line 7 says `npm run start`, but package.json has no \"start\" script. Known scripts: start:local, test.",
+      "evidence": "npm run start",
+      "safeToFix": true,
+      "fixHint": "Update README.md to the real script name: `npm run start:local`."
+    },
+    {
+      "id": "flaky-test-npm-test",
+      "kind": "flaky-test",
+      "severity": "high",
+      "title": "Target test suite is flaky",
+      "detail": "The target test script passed 3 of 5 identical reruns; different verdicts for unchanged code point at timing-sensitive tests.",
+      "evidence": "run 1:pass run 2:fail run 3:pass run 4:pass run 5:fail",
+      "safeToFix": true,
+      "fixHint": "Make the timing-sensitive test deterministic (inject a clock or relax the threshold), then rerun the suite flakyReruns times to confirm it is stable."
+    }
+  ],
+  "cases": [
+    {
+      "id": "flaky-test-npm-test",
+      "verdict": "convicted",
+      "safeToFix": true,
+      "finding": {
+        "id": "flaky-test-npm-test",
+        "kind": "flaky-test",
+        "severity": "high",
+        "title": "Target test suite is flaky",
+        "detail": "The target test script passed 3 of 5 identical reruns; different verdicts for unchanged code point at timing-sensitive tests.",
+        "evidence": "run 1:pass run 2:fail run 3:pass run 4:pass run 5:fail",
+        "safeToFix": true,
+        "fixHint": "Make the timing-sensitive test deterministic (inject a clock or relax the threshold), then rerun the suite flakyReruns times to confirm it is stable."
+      }
+    },
+    {
+      "id": "docs-drift-readme-npm-run-start",
+      "verdict": "convicted",
+      "safeToFix": true,
+      "finding": {
+        "id": "docs-drift-readme-npm-run-start",
+        "kind": "docs-drift",
+        "severity": "low",
+        "title": "README references missing script \"start\"",
+        "detail": "README.md line 7 says `npm run start`, but package.json has no \"start\" script. Known scripts: start:local, test.",
+        "evidence": "npm run start",
+        "safeToFix": true,
+        "fixHint": "Update README.md to the real script name: `npm run start:local`."
+      }
+    }
+  ],
+  "fix": {
+    "exitCode": null,
+    "branch": null,
+    "status": "no-op",
+    "alreadyExists": false,
+    "reason": "no convicted safe case to fix",
+    "target": null,
+    "lastLines": []
+  },
+  "verification": {
+    "tests": {
+      "status": "passed",
+      "lastLines": [
+        "✔ greeting greets the caller by name (1.423908ms)",
+        "✔ add sums two numbers (0.282283ms)",
+        "✔ responds within 30ms (timing) (30.388664ms)",
+        "ℹ tests 3",
+        "ℹ suites 0",
+        "ℹ pass 3",
+        "ℹ fail 0",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ todo 0",
+        "ℹ duration_ms 388.411793"
+      ]
+    },
+    "gate": "not-configured"
+  },
+  "verdicts": [
+    {
+      "caseId": "flaky-test-npm-test",
+      "verdict": "convicted",
+      "rationale": "The fix failed. The fixer reported a no-op with the reason 'no convicted safe case to fix', but that contradicts the record: this case is convicted and marked safeToFix=true, so a fix should have been attempted. No change was made, so the timing-sensitive test was never made deterministic. The verification shows a single passing run (3/3 tests pass), but the original evidence shows the suite passes intermittently (3 of 5 runs), so one pass does not demonstrate stability; the timing test also ran right at its ~30ms budget (reported at 30.39ms), which is consistent with the timing-sensitivity finding. The conviction stands because the flakiness was never remediated or disproven."
+    },
+    {
+      "caseId": "docs-drift-readme-npm-run-start",
+      "verdict": "convicted",
+      "rationale": "The fix failed. The fix was a no-op claiming 'no convicted safe case to fix', which is inconsistent with the record: this case is convicted and safeToFix=true. README.md was never updated and still references the missing 'start' script. The verification's passing tests do not exercise documentation, and the gate is 'not-configured', so nothing confirms the docs drift was resolved. The conviction stands because the finding remains unfixed."
+    }
+  ],
+  "agentStepFailed": false
+}

@@ -1,0 +1,15 @@
+{"ts":"2026-12-21T07:05:48.200Z","event":"cycle-start","runId":"shift-20261221-0705","targetDir":"sample-service","offline":false}
+{"ts":"2026-12-21T07:05:48.234Z","event":"checkpoint saved","runId":"shift-20261221-0705","phase":"after_superstep","superstep":0,"completed":1,"next":"scout"}
+{"ts":"2026-12-21T07:05:48.796Z","event":"flaky-test run","run":1,"passed":false}
+{"ts":"2026-12-21T07:05:49.284Z","event":"flaky-test run","run":2,"passed":false}
+{"ts":"2026-12-21T07:05:49.752Z","event":"flaky-test run","run":3,"passed":true}
+{"ts":"2026-12-21T07:05:50.238Z","event":"flaky-test run","run":4,"passed":false}
+{"ts":"2026-12-21T07:05:50.708Z","event":"flaky-test run","run":5,"passed":false}
+{"ts":"2026-12-21T07:05:50.709Z","event":"sonar skipped","reason":"SONAR_TOKEN and SONAR_PROJECT are not both configured"}
+{"ts":"2026-12-21T07:05:51.131Z","event":"npm audit unavailable","reason":"npm error code ENOLOCK\nnpm error audit This command requires an existing lockfile.\nnpm error audit Try creating one first with: npm i --package-lock-only\nnpm error audit Original error: loadVirtual requires existing shrinkwrap file\nnpm error A complete log of this run can be found in: /home/hatch/.npm/_logs/2026-12-21T07_05_50_817Z-debug-0.log\n"}
+{"ts":"2026-12-21T07:05:51.131Z","event":"evidence collected","count":2}
+{"ts":"2026-12-21T07:05:51.134Z","event":"checkpoint saved","runId":"shift-20261221-0705","phase":"after_superstep","superstep":1,"completed":2,"next":"prosecutor"}
+{"ts":"2026-12-21T07:06:42.864Z","event":"checkpoint saved","runId":"shift-20261221-0705","phase":"failed","superstep":2,"completed":2,"next":""}
+{"ts":"2026-12-21T07:06:42.866Z","event":"agent-json-fallback","agent":"prosecutor","reason":"prosecutor step produced no text output"}
+{"ts":"2026-12-21T07:06:42.866Z","event":"agent-json-fallback","agent":"judge","reason":"judge step produced no text output"}
+{"ts":"2026-12-21T07:06:42.867Z","event":"cycle-complete","runId":"shift-20261221-0705","findings":2,"convicted":2,"fixStatus":"no-op","reportFile":"runs/shift-20261221-0705.md"}

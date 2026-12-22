@@ -1,0 +1,47 @@
+{
+  "runId": "shift-20261221-0704",
+  "startedAt": "2026-12-21T07:04:02.731Z",
+  "endedAt": "2026-12-21T07:04:02.985Z",
+  "targetDir": "sample-service",
+  "offline": false,
+  "findings": [
+    {
+      "id": "docs-drift-readme-npm-run-start",
+      "kind": "docs-drift",
+      "severity": "low",
+      "title": "README references missing script \"start\"",
+      "detail": "README.md line 7 says `npm run start`, but package.json has no \"start\" script. Known scripts: start:local, test.",
+      "evidence": "npm run start",
+      "safeToFix": true,
+      "fixHint": "Update README.md to the real script name: `npm run start:local`."
+    }
+  ],
+  "cases": [
+    {
+      "id": "docs-drift-readme-npm-run-start",
+      "verdict": "convicted",
+      "safeToFix": true,
+      "finding": {
+        "id": "docs-drift-readme-npm-run-start",
+        "kind": "docs-drift",
+        "severity": "low",
+        "title": "README references missing script \"start\"",
+        "detail": "README.md line 7 says `npm run start`, but package.json has no \"start\" script. Known scripts: start:local, test.",
+        "evidence": "npm run start",
+        "safeToFix": true,
+        "fixHint": "Update README.md to the real script name: `npm run start:local`."
+      }
+    }
+  ],
+  "fix": {
+    "status": "no-op",
+    "reason": "fixer step did not run"
+  },
+  "verification": {
+    "tests": {
+      "status": "not-run"
+    },
+    "gate": "not-run"
+  },
+  "verdicts": []
+}

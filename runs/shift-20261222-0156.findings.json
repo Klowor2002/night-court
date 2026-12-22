@@ -1,0 +1,1 @@
+[{"id":"docs-drift-readme-npm-run-start","kind":"docs-drift","severity":"low","title":"README references missing script \"start\"","detail":"README.md line 7 says `npm run start`, but package.json has no \"start\" script. Known scripts: start:local, test.","evidence":"npm run start","safeToFix":true,"fixHint":"Update README.md to the real script name: `npm run start:local`."}]

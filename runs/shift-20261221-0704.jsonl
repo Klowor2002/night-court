@@ -1,0 +1,11 @@
+{"ts":"2026-12-21T07:04:02.731Z","event":"cycle-start","runId":"shift-20261221-0704","targetDir":"sample-service","offline":false}
+{"ts":"2026-12-21T07:04:02.787Z","event":"checkpoint saved","runId":"shift-20261221-0704","phase":"after_superstep","superstep":0,"completed":1,"next":"scout"}
+{"ts":"2026-12-21T07:04:02.799Z","event":"flaky-tests unavailable","reason":"spawnSync npm ENOENT","target":"sample-service"}
+{"ts":"2026-12-21T07:04:02.800Z","event":"sonar skipped","reason":"SONAR_TOKEN and SONAR_PROJECT are not both configured"}
+{"ts":"2026-12-21T07:04:02.803Z","event":"npm audit unavailable","reason":"spawnSync npm ENOENT"}
+{"ts":"2026-12-21T07:04:02.803Z","event":"evidence collected","count":1}
+{"ts":"2026-12-21T07:04:02.805Z","event":"checkpoint saved","runId":"shift-20261221-0704","phase":"after_superstep","superstep":1,"completed":2,"next":"prosecutor"}
+{"ts":"2026-12-21T07:04:02.983Z","event":"checkpoint saved","runId":"shift-20261221-0704","phase":"failed","superstep":2,"completed":2,"next":""}
+{"ts":"2026-12-21T07:04:02.984Z","event":"agent-json-fallback","agent":"prosecutor","reason":"prosecutor step produced no text output"}
+{"ts":"2026-12-21T07:04:02.985Z","event":"agent-json-fallback","agent":"judge","reason":"judge step produced no text output"}
+{"ts":"2026-12-21T07:04:02.986Z","event":"cycle-complete","runId":"shift-20261221-0704","findings":1,"convicted":1,"fixStatus":"no-op","reportFile":"runs/shift-20261221-0704.md"}

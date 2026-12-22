@@ -1,0 +1,89 @@
+{
+  "runId": "drill-run",
+  "startedAt": "2026-12-21T07:07:21.446Z",
+  "endedAt": "2026-12-21T07:07:21.884Z",
+  "targetDir": "/tmp/nc-drill/sample-service",
+  "offline": true,
+  "findings": [
+    {
+      "id": "docs-drift-readme-npm-run-start",
+      "kind": "docs-drift",
+      "severity": "low",
+      "title": "README references missing script \"start\"",
+      "detail": "README.md line 7 says `npm run start`, but package.json has no \"start\" script. Known scripts: start:local, test.",
+      "evidence": "npm run start",
+      "safeToFix": true,
+      "fixHint": "Update README.md to the real script name: `npm run start:local`."
+    },
+    {
+      "id": "flaky-test-npm-test",
+      "kind": "flaky-test",
+      "severity": "high",
+      "title": "Target test suite is flaky",
+      "detail": "The target test script passed 1 of 2 identical reruns; different verdicts for unchanged code point at timing-sensitive tests.",
+      "evidence": "run 1:fail run 2:pass",
+      "safeToFix": true,
+      "fixHint": "Make the timing-sensitive test deterministic (inject a clock or relax the threshold), then rerun the suite flakyReruns times to confirm it is stable."
+    }
+  ],
+  "cases": [
+    {
+      "id": "flaky-test-npm-test",
+      "verdict": "convicted",
+      "safeToFix": true,
+      "finding": {
+        "id": "flaky-test-npm-test",
+        "kind": "flaky-test",
+        "severity": "high",
+        "title": "Target test suite is flaky",
+        "detail": "The target test script passed 1 of 2 identical reruns; different verdicts for unchanged code point at timing-sensitive tests.",
+        "evidence": "run 1:fail run 2:pass",
+        "safeToFix": true,
+        "fixHint": "Make the timing-sensitive test deterministic (inject a clock or relax the threshold), then rerun the suite flakyReruns times to confirm it is stable."
+      }
+    },
+    {
+      "id": "docs-drift-readme-npm-run-start",
+      "verdict": "convicted",
+      "safeToFix": true,
+      "finding": {
+        "id": "docs-drift-readme-npm-run-start",
+        "kind": "docs-drift",
+        "severity": "low",
+        "title": "README references missing script \"start\"",
+        "detail": "README.md line 7 says `npm run start`, but package.json has no \"start\" script. Known scripts: start:local, test.",
+        "evidence": "npm run start",
+        "safeToFix": true,
+        "fixHint": "Update README.md to the real script name: `npm run start:local`."
+      }
+    }
+  ],
+  "fix": {
+    "exitCode": null,
+    "branch": null,
+    "status": "no-op",
+    "alreadyExists": false,
+    "target": null,
+    "lastLines": []
+  },
+  "verification": {
+    "tests": {
+      "status": "passed",
+      "lastLines": [
+        "✔ greeting greets the caller by name (1.08071ms)",
+        "✔ add sums two numbers (0.220361ms)",
+        "✔ responds within 30ms (timing) (29.89256ms)",
+        "ℹ tests 3",
+        "ℹ suites 0",
+        "ℹ pass 3",
+        "ℹ fail 0",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ todo 0",
+        "ℹ duration_ms 186.303488"
+      ]
+    },
+    "gate": "not-configured"
+  },
+  "verdicts": []
+}
